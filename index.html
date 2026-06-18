@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask User Box - Gemini CLI Remake</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="main-wrapper">
+            <!-- Chat Interface (Layout 4: Plan Mode) -->
+            <div class="chat-panel">
+                <div class="chat-header">
+                    <h1>Ask User Box - Design Studio</h1>
+                    <p class="subtitle">Plan Mode: Interactive Code & Design Terminal</p>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="system-message">
+                        <strong>System:</strong> Welcome to Plan Mode. Describe your desired layout, functions, and styling choices. Your specifications will generate live code in the preview panel.
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <textarea 
+                        id="userInput" 
+                        class="chat-input" 
+                        placeholder="Describe your UI design (e.g., 'Create a blue card component with rounded corners and shadow effects, button text should be white')..."
+                        rows="4">
+                    </textarea>
+                    <button id="sendBtn" class="send-button">Send & Generate</button>
+                </div>
+            </div>
+
+            <!-- Live Preview Panel (100% width/height iframe) -->
+            <div class="preview-container">
+                <div class="preview-header">Live Preview</div>
+                <iframe 
+                    id="previewFrame" 
+                    class="preview-frame"
+                    title="Live Preview Panel"
+                    sandbox="allow-scripts allow-same-origin"
+                    srcdoc="">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="engine.js"></script>
+</body>
+</html>
